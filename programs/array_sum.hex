@@ -1,0 +1,20 @@
+; store 1..10 in an array at 0x100, then read it back and add it up = 55
+2401   ; 00        movs r4, #1
+0224   ; 02        lsls r4, r4, #8   ; r4 = 0x100
+2101   ; 04        movs r1, #1
+6021   ; 06 fill:  str  r1, [r4]
+3404   ; 08        adds r4, #4
+3101   ; 0A        adds r1, #1
+290B   ; 0C        cmp  r1, #11
+D1FA   ; 0E        bne  fill
+2401   ; 10        movs r4, #1
+0224   ; 12        lsls r4, r4, #8
+2000   ; 14        movs r0, #0
+210A   ; 16        movs r1, #10
+6822   ; 18 sum:   ldr  r2, [r4]
+1880   ; 1A        adds r0, r0, r2
+3404   ; 1C        adds r4, #4
+3901   ; 1E        subs r1, #1
+D1FA   ; 20        bne  sum
+DF00   ; 22        svc  0            ; print r0
+BE00   ; 24        bkpt

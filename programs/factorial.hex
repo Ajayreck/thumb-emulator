@@ -1,0 +1,8 @@
+; 5! = 120
+2001   ; 00        movs r0, #1
+2105   ; 02        movs r1, #5
+4348   ; 04 loop:  muls r0, r1
+3901   ; 06        subs r1, #1
+D1FC   ; 08        bne  loop
+DF00   ; 0A        svc  0        ; print r0
+BE00   ; 0C        bkpt          ; stop
