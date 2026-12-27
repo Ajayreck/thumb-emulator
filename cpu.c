@@ -117,9 +117,18 @@ static void exec_shift_addsub(Cpu *cpu, uint16_t op)
         cpu->r[rd] = imm5 ? x >> imm5 : 0;
         set_nz(cpu, cpu->r[rd]);
         break;
-    case 2: /* ASRS is not implemented */
-        fault(cpu, "unsupported instruction", op);
-        break;
+    case 2:{
+        int times=imm5?imm5:32;
+        for(int i=0;i<times;i++)
+        {
+            cpu->c=x&1;
+            x=(x>>1)| (x&0X80000000);
+        }
+            cpu->r[rd]=x;
+            set_nz(cpu,x);
+            break;
+        
+    }
     case 3: { /* bit 10: immediate or register, bit 9: subtract or add */
         uint32_t field = (op >> 6) & 7;
         uint32_t y     = (op & 0x0400) ? field : cpu->r[field];

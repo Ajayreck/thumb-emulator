@@ -41,7 +41,7 @@ int main(void)
     one(0x0048, 0, 0x80000001);          CHECK(cpu.r[0] == 2 && cpu.c);    /* LSLS r0,r1,#1 */
     one(0x0848, 0, 3);                   CHECK(cpu.r[0] == 1 && cpu.c);    /* LSRS r0,r1,#1 */
     one(0x0808, 5, 0x80000000);          CHECK(cpu.r[0] == 0 && cpu.c);    /* LSRS r0,r1,#32 */
-
+one(0x1048,0,0xFFFFFFF8); CHECK(cpu.r[0]==0xFFFFFFFC);
     /* memory: STR r0, [r1] is little-endian; unaligned and out-of-range accesses fault */
     one(0x6008, 0x11223344, 0x200);      CHECK(cpu.mem[0x200] == 0x44 && cpu.mem[0x203] == 0x11);
     fprintf(stderr, "(3 FAULT messages below are expected)\n");
