@@ -1,0 +1,8 @@
+;sum of number from 1 to 20
+2000; movs r0,#0
+2114;movs r1,#20
+1840;ads r0,r0,r1
+3901;subs r1,#1
+D1FC;bne loop
+DF00;svc 0
+BE00;bkpt
